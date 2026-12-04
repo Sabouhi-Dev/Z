@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="z_window_bg">#070708</color>
+    <color name="z_black">#000000</color>
+    <!-- Adaptive icon: the mark is white on deep black. -->
+    <color name="ic_launcher_background">#000000</color>
+</resources>

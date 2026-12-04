@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Z</string>
+    <string name="app_brand">Z</string>
+    <string name="app_logo">لوگوی Z</string>
+
+    <!-- Tabs (compass stops) -->
+    <string name="tab_home">خانه</string>
+    <string name="tab_configs">کانفیگ‌ها</string>
+    <string name="tab_subs">اشتراک</string>
+    <string name="tab_servers">سرورها</string>
+    <string name="tab_settings">تنظیمات</string>
+
+    <!-- Connection status -->
+    <string name="status_disconnected">متصل نیست</string>
+    <string name="status_connecting">در حال اتصال</string>
+    <string name="status_connected">متصل است</string>
+    <string name="status_stopping">در حال قطع</string>
+    <string name="status_error">خطا</string>
+    <string name="status_connection_failed">اتصال برقرار نشد</string>
+    <string name="action_connect">اتصال</string>
+    <string name="action_disconnect">قطع اتصال</string>
+    <string name="selected_server">سرور انتخاب‌شده: %1$s</string>
+    <string name="globe_description">کره زمین سه‌بعدی؛ برای چرخش بکشید</string>
+
+    <!-- Exit location -->
+    <string name="exit_detecting">در حال شناسایی موقعیت خروج</string>
+    <string name="exit_unverified">تأیید نشده</string>
+    <string name="exit_label_mismatch">مغایر با نام سرور</string>
+    <string name="exit_unknown_isp">اطلاعات شبکه در دسترس نیست</string>
+    <string name="exit_unavailable">موقعیت خروج قابل شناسایی نبود · برای تلاش دوباره بزنید</string>
+
+    <!-- Configs -->
+    <string name="ping_all">تست همه</string>
+    <string name="ping">پینگ</string>
+    <string name="empty_configs">هنوز کانفیگی اضافه نشده است</string>
+    <string name="servers_count">%1$d کانفیگ</string>
+    <string name="servers_reachable">%1$d از %2$d پاسخ داد</string>
+    <string name="best_ping">بهترین پینگ</string>
+    <string name="best_ping_empty">هنوز پینگی ثبت نشده است؛ «تست همه» را بزنید.</string>
+    <string name="ping_group">پینگ این اشتراک</string>
+    <string name="group_other">سایر کانفیگ‌ها</string>
+    <string name="group_manual">کانفیگ‌های دستی</string>
+    <string name="group_empty">کانفیگی در این گروه نیست؛ به‌روزرسانی را بزنید.</string>
+    <string name="update_group">به‌روزرسانی این اشتراک</string>
+    <string name="expand_group">باز کردن</string>
+    <string name="collapse_group">بستن</string>
+    <string name="sorted_by_ping">مرتب‌شده بر اساس پینگ</string>
+    <string name="sorted_by_ping_hint">فهرست پس از هر تست پینگ به‌صورت خودکار از سریع‌ترین به کندترین مرتب می‌شود.</string>
+    <string name="empty_servers">سروری موجود نیست</string>
+    <string name="empty_servers_hint">یک سابسکریپشن اضافه کنید یا کانفیگ دستی وارد کنید.</string>
+
+    <!-- Subscriptions -->
+    <string name="subscriptions">اشتراک‌های من</string>
+    <string name="subs_count">%1$d اشتراک</string>
+    <string name="no_subscriptions">هنوز اشتراکی اضافه نشده است</string>
+    <string name="no_subscriptions_hint">با دکمه + اولین سابسکریپشن خود را اضافه کنید.</string>
+    <string name="manual_section">افزودن کانفیگ دستی</string>
+    <string name="sync">همگام‌سازی</string>
+    <string name="add_sub">افزودن سابسکریپشن</string>
+    <string name="sub_name">نام</string>
+    <string name="sub_url">آدرس سابسکریپشن (URL)</string>
+    <string name="add">افزودن</string>
+    <string name="cancel">انصراف</string>
+    <string name="delete">حذف</string>
+    <string name="edit">ویرایش</string>
+    <string name="never_synced">هنوز همگام‌سازی نشده</string>
+    <string name="paste_link">لینک دستی</string>
+    <string name="manual_import">افزودن کانفیگ دستی</string>
+    <string name="paste_link_hint">لینک‌ها را اینجا قرار دهید (هر خط یک لینک)</string>
+    <string name="qr_scan">اسکن QR</string>
+    <string name="from_file">انتخاب فایل متنی</string>
+    <string name="qr_prompt">بارکد را درون کادر قرار دهید</string>
+    <string name="built_in_source">منبع داخلی</string>
+    <string name="public_sub_desc">%1$d کانفیگ آماده</string>
+
+    <!-- Settings -->
+    <string name="save">ذخیره</string>
+    <string name="saved">ذخیره شد</string>
+    <string name="appearance_section">ظاهر</string>
+    <string name="dark_mode">حالت تاریک</string>
+    <string name="connection_section">اتصال</string>
+    <string name="advanced_connection">تنظیمات پیشرفته اتصال</string>
+    <string name="behaviour_section">رفتار برنامه</string>
+    <string name="diagnostics_section">عیب‌یابی</string>
+    <string name="about_section">درباره</string>
+    <string name="socks_port">پورت SOCKS محلی</string>
+    <string name="test_url">آدرس تست اتصال</string>
+    <string name="remote_dns">دی‌ان‌اس ریموت</string>
+    <string name="auto_connect">اتصال خودکار پس از روشن شدن گوشی</string>
+    <string name="bypass_lan">عبور مستقیم ترافیک داخلی (LAN)</string>
+    <string name="log_viewer">نمایش گزارش</string>
+    <string name="log_empty">گزارشی موجود نیست</string>
+    <string name="version_label">نسخه %1$s</string>
+    <string name="about_tagline">Z — تونل خصوصی، بدون هیچ ردی</string>
+    <string name="download_latest">دانلود آخرین نسخه</string>
+    <string name="download">دانلود</string>
+    <string name="upload">آپلود</string>
+
+    <!-- Update -->
+    <string name="update_section">به‌روزرسانی</string>
+    <string name="update_idle">برای بررسی نسخه جدید بزنید</string>
+    <string name="update_uptodate">شما آخرین نسخه را دارید</string>
+    <string name="update_no_releases">هنوز نسخه‌ای منتشر نشده است</string>
+    <string name="update_available">نسخه %1$s منتشر شد</string>
+    <string name="update_failed">بررسی ناموفق بود: %1$s</string>
+    <string name="update_download">دریافت نسخه جدید</string>
+    <string name="releases_label">نسخه‌های منتشرشده</string>
+
+    <!-- Contact / links -->
+    <string name="contact_us">تماس با ما</string>
+    <string name="github_label">GitHub</string>
+    <string name="website_label">وب‌سایت</string>
+    <string name="telegram_label">تلگرام</string>
+    <string name="team_line">Z</string>
+
+    <!-- Messages / errors -->
+    <string name="error_no_configs">هیچ کانفیگی موجود نیست. ابتدا کانفیگی انتخاب یا اضافه کنید.</string>
+    <string name="error_connect_timeout">اتصال ناموفق بود (پاسخی دریافت نشد)</string>
+    <string name="vpn_permission_denied">اجازه VPN داده نشد</string>
+    <string name="unsupported_protocol">پروتکل %1$s توسط هسته Xray پشتیبانی نمی‌شود</string>
+    <string name="engine_failed">اجرای هسته Xray ناموفق بود</string>
+    <string name="tun_failed">ایجاد رابط VPN ناموفق بود</string>
+    <string name="subs_sync_done">%1$d کانفیگ دریافت شد، %2$d اشتراک خطا داشت</string>
+    <string name="sync_sub_done">%1$d کانفیگ از «%2$s» دریافت شد</string>
+    <string name="sync_sub_fail">به‌روزرسانی «%1$s» ناموفق بود</string>
+    <string name="sync_failed">به‌روزرسانی اشتراک‌ها ناموفق بود</string>
+    <string name="sub_invalid">نام یا آدرس سابسکریپشن نامعتبر است</string>
+    <string name="manual_import_done">%1$d کانفیگ اضافه شد، %2$d خطا</string>
+    <string name="profile_deleted">حذف شد</string>
+
+    <!-- Multi-site ping -->
+    <string name="site_ping_title">تست پینگ سایت‌ها</string>
+    <string name="site_ping_start">شروع تست</string>
+    <string name="site_ping_running">در حال تست…</string>
+
+    <!-- Add sheet -->
+    <string name="add_options">افزودن</string>
+    <string name="add_from_clipboard">افزودن از کلیپ‌بورد</string>
+    <string name="add_from_qr">افزودن از QR code</string>
+    <string name="add_from_file">افزودن از فایل متنی</string>
+    <string name="add_manual">افزودن دستی کانفیگ</string>
+    <string name="clipboard_empty">کلیپ‌بورد خالی است</string>
+
+    <!-- Subscription actions -->
+    <string name="more_options">گزینه‌های بیشتر</string>
+    <string name="share_sub">ارسال ساب</string>
+    <string name="download_sub_file">دانلود فایل</string>
+    <string name="edit_sub">ویرایش ساب</string>
+    <string name="pin_sub">پین کردن</string>
+    <string name="unpin_sub">برداشتن پین</string>
+    <string name="sub_name_exists">سابی با این نام وجود دارد</string>
+
+    <!-- Theme -->
+    <string name="switch_to_light">حالت روشن</string>
+    <string name="switch_to_dark">حالت تاریک</string>
+
+    <!-- Manual config form -->
+    <string name="protocol_label">پروتکل</string>
+    <string name="config_name">نام کانفیگ</string>
+    <string name="config_address">آدرس</string>
+    <string name="config_port">پورت</string>
+    <string name="config_security">Security / Method</string>
+    <string name="config_network">شبکه</string>
+    <string name="config_tls">TLS</string>
+    <string name="config_sni">SNI</string>
+    <string name="config_host">Host</string>
+    <string name="config_path">Path</string>
+    <string name="invalid_address_port">آدرس یا پورت معتبر نیست</string>
+
+    <!-- Service notification -->
+    <string name="notif_channel">وضعیت اتصال Z</string>
+
+    <!-- Existing features -->
+    <string name="fastest_server">سریع‌ترین سرور</string>
+    <string name="fastest_running">در حال یافتن بهترین سرور…</string>
+    <string name="fastest_selected">سریع‌ترین سرور: %1$s (%2$d میلی‌ثانیه)</string>
+    <string name="fastest_failed">هیچ سروری پاسخ نداد</string>
+    <string name="split_tunnel">پروکسی تفکیکی برنامه‌ها</string>
+    <string name="split_mode_off">همهٔ برنامه‌ها</string>
+    <string name="split_mode_only">فقط برنامه‌های انتخابی</string>
+    <string name="split_mode_except">همه به‌جز برنامه‌های انتخابی</string>
+    <string name="split_apps_count">%1$d برنامه</string>
+    <string name="no_apps">برنامه‌ای یافت نشد</string>
+    <string name="auto_sync_subs">به‌روزرسانی روزانهٔ اشتراک‌ها</string>
+    <string name="share">اشتراک‌گذاری</string>
+    <string name="share_qr">کد QR کانفیگ</string>
+    <string name="copy_link">کپی لینک</string>
+    <string name="share_unavailable">لینک این کانفیگ قابل ساخت نیست</string>
+    <string name="sub_usage">%1$s از %2$s</string>
+    <string name="sub_expire_days">%1$d روز باقی‌مانده</string>
+    <string name="sub_expired">منقضی شده</string>
+    <string name="cancel_ping">لغو تست</string>
+    <string name="stop_ping">توقف</string>
+    <string name="ping_cancelled">تست پینگ لغو شد</string>
+
+    <string name="public_sub">ساب عمومی</string>
+    <string name="public_sub_empty">هنوز کانفیگ عمومی دریافت نشده؛ به‌روزرسانی را بزنید.</string>
+    <string name="public_sub_loading">در حال دریافت کانفیگ‌های عمومی…</string>
+    <string name="public_sub_failed">دریافت ساب عمومی ناموفق بود</string>
+    <string name="ping_progress">%1$d از %2$d</string>
+    <string name="connection_graph">وضعیت اتصال</string>
+    <string name="graph_idle">پس از اتصال، نمودار زنده</string>
+</resources>

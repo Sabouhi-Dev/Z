@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Z</string>
+    <string name="app_brand">Z</string>
+    <string name="app_logo">Z logo</string>
+
+    <string name="tab_home">Home</string>
+    <string name="tab_configs">Configs</string>
+    <string name="tab_subs">Subs</string>
+    <string name="tab_servers">Servers</string>
+    <string name="tab_settings">Settings</string>
+
+    <string name="status_disconnected">Disconnected</string>
+    <string name="status_connecting">Connecting</string>
+    <string name="status_connected">Connected</string>
+    <string name="status_stopping">Disconnecting</string>
+    <string name="status_error">Error</string>
+    <string name="status_connection_failed">Connection failed</string>
+    <string name="action_connect">Connect</string>
+    <string name="action_disconnect">Disconnect</string>
+    <string name="selected_server">Selected server: %1$s</string>
+    <string name="globe_description">3D globe; drag to rotate</string>
+
+    <string name="exit_detecting">Detecting exit location</string>
+    <string name="exit_unverified">Unverified</string>
+    <string name="exit_label_mismatch">Differs from node</string>
+    <string name="exit_unknown_isp">Network details unavailable</string>
+    <string name="exit_unavailable">Exit location unavailable · tap to retry</string>
+
+    <string name="ping_all">Ping all</string>
+    <string name="ping">Ping</string>
+    <string name="empty_configs">No configs yet</string>
+    <string name="servers_count">%1$d configs</string>
+    <string name="servers_reachable">%1$d of %2$d reachable</string>
+    <string name="best_ping">Best ping</string>
+    <string name="best_ping_empty">No ping results yet. Tap “Ping all”.</string>
+    <string name="ping_group">Ping this subscription</string>
+    <string name="group_other">Other configs</string>
+    <string name="group_manual">Manual configs</string>
+    <string name="group_empty">No configs in this group. Tap refresh.</string>
+    <string name="update_group">Refresh this subscription</string>
+    <string name="expand_group">Expand</string>
+    <string name="collapse_group">Collapse</string>
+    <string name="sorted_by_ping">Sorted by ping</string>
+    <string name="sorted_by_ping_hint">The list re-sorts itself from fastest to slowest after every ping test.</string>
+    <string name="empty_servers">No servers</string>
+    <string name="empty_servers_hint">Add a subscription or paste a config to get started.</string>
+
+    <string name="subscriptions">My subscriptions</string>
+    <string name="subs_count">%1$d subscriptions</string>
+    <string name="no_subscriptions">No subscriptions yet</string>
+    <string name="no_subscriptions_hint">Use the + button to add your first subscription.</string>
+    <string name="manual_section">Add manual config</string>
+    <string name="sync">Sync</string>
+    <string name="add_sub">Add subscription</string>
+    <string name="sub_name">Name</string>
+    <string name="sub_url">Subscription URL</string>
+    <string name="add">Add</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="never_synced">Never synced</string>
+    <string name="paste_link">Paste link</string>
+    <string name="manual_import">Add manual config</string>
+    <string name="paste_link_hint">Paste links here (one per line)</string>
+    <string name="qr_scan">Scan QR</string>
+    <string name="from_file">Pick text file</string>
+    <string name="qr_prompt">Place the barcode inside the frame</string>
+    <string name="built_in_source">Built-in source</string>
+    <string name="public_sub_desc">%1$d ready configs</string>
+
+    <string name="save">Save</string>
+    <string name="saved">Saved</string>
+    <string name="appearance_section">Appearance</string>
+    <string name="dark_mode">Dark mode</string>
+    <string name="connection_section">Connection</string>
+    <string name="advanced_connection">Advanced connection</string>
+    <string name="behaviour_section">Behaviour</string>
+    <string name="diagnostics_section">Diagnostics</string>
+    <string name="about_section">About</string>
+    <string name="socks_port">Local SOCKS port</string>
+    <string name="test_url">Connectivity test URL</string>
+    <string name="remote_dns">Remote DNS</string>
+    <string name="auto_connect">Connect automatically after boot</string>
+    <string name="bypass_lan">Bypass local network traffic</string>
+    <string name="log_viewer">View log</string>
+    <string name="log_empty">No log yet</string>
+    <string name="version_label">Version %1$s</string>
+    <string name="about_tagline">Z — a private tunnel, no trace</string>
+    <string name="download_latest">Download latest</string>
+    <string name="download">Download</string>
+    <string name="upload">Upload</string>
+
+    <string name="update_section">Update</string>
+    <string name="update_idle">Tap to check for a new version</string>
+    <string name="update_uptodate">You are on the latest version</string>
+    <string name="update_no_releases">No release published yet</string>
+    <string name="update_available">Version %1$s is available</string>
+    <string name="update_failed">Check failed: %1$s</string>
+    <string name="update_download">Get the new version</string>
+    <string name="releases_label">Releases</string>
+
+    <string name="contact_us">Contact</string>
+    <string name="github_label">GitHub</string>
+    <string name="website_label">Website</string>
+    <string name="telegram_label">Telegram</string>
+    <string name="team_line">Z</string>
+
+    <string name="error_no_configs">No config available. Select or add one first.</string>
+    <string name="error_connect_timeout">Connection failed (no response)</string>
+    <string name="vpn_permission_denied">VPN permission was not granted</string>
+    <string name="unsupported_protocol">Protocol %1$s is not supported by the Xray core</string>
+    <string name="engine_failed">The Xray core failed to start</string>
+    <string name="tun_failed">Could not create the VPN interface</string>
+    <string name="subs_sync_done">%1$d configs fetched, %2$d subscriptions failed</string>
+    <string name="sync_sub_done">%1$d configs fetched from “%2$s”</string>
+    <string name="sync_sub_fail">Refreshing “%1$s” failed</string>
+    <string name="sync_failed">Subscription refresh failed</string>
+    <string name="sub_invalid">Invalid subscription name or URL</string>
+    <string name="manual_import_done">%1$d configs added, %2$d failed</string>
+    <string name="profile_deleted">Deleted</string>
+
+    <string name="site_ping_title">Site ping</string>
+    <string name="site_ping_start">Start test</string>
+    <string name="site_ping_running">Testing…</string>
+
+    <string name="add_options">Add</string>
+    <string name="add_from_clipboard">Add from clipboard</string>
+    <string name="add_from_qr">Add from QR code</string>
+    <string name="add_from_file">Add from text file</string>
+    <string name="add_manual">Add config manually</string>
+    <string name="clipboard_empty">Clipboard is empty</string>
+
+    <string name="more_options">More options</string>
+    <string name="share_sub">Share subscription</string>
+    <string name="download_sub_file">Download file</string>
+    <string name="edit_sub">Edit subscription</string>
+    <string name="pin_sub">Pin</string>
+    <string name="unpin_sub">Unpin</string>
+    <string name="sub_name_exists">A subscription with this name exists</string>
+
+    <string name="switch_to_light">Light mode</string>
+    <string name="switch_to_dark">Dark mode</string>
+
+    <string name="protocol_label">Protocol</string>
+    <string name="config_name">Config name</string>
+    <string name="config_address">Address</string>
+    <string name="config_port">Port</string>
+    <string name="config_security">Security / Method</string>
+    <string name="config_network">Network</string>
+    <string name="config_tls">TLS</string>
+    <string name="config_sni">SNI</string>
+    <string name="config_host">Host</string>
+    <string name="config_path">Path</string>
+    <string name="invalid_address_port">Invalid address or port</string>
+
+    <string name="notif_channel">Z connection status</string>
+
+    <string name="fastest_server">Fastest</string>
+    <string name="fastest_running">Finding the best server…</string>
+    <string name="fastest_selected">Fastest server: %1$s (%2$d ms)</string>
+    <string name="fastest_failed">No server responded</string>
+    <string name="split_tunnel">Per-app split tunnelling</string>
+    <string name="split_mode_off">All apps</string>
+    <string name="split_mode_only">Only selected apps</string>
+    <string name="split_mode_except">All except selected apps</string>
+    <string name="split_apps_count">%1$d apps</string>
+    <string name="no_apps">No apps found</string>
+    <string name="auto_sync_subs">Refresh subscriptions daily</string>
+    <string name="share">Share</string>
+    <string name="share_qr">Config QR code</string>
+    <string name="copy_link">Copy link</string>
+    <string name="share_unavailable">A share link cannot be built for this config</string>
+    <string name="sub_usage">%1$s of %2$s</string>
+    <string name="sub_expire_days">%1$d days left</string>
+    <string name="sub_expired">Expired</string>
+    <string name="cancel_ping">Cancel test</string>
+    <string name="stop_ping">Stop</string>
+    <string name="ping_cancelled">Ping test cancelled</string>
+
+    <string name="public_sub">Public list</string>
+    <string name="public_sub_empty">No public configs yet. Tap refresh.</string>
+    <string name="public_sub_loading">Fetching public configs…</string>
+    <string name="public_sub_failed">Fetching the public list failed</string>
+    <string name="ping_progress">%1$d of %2$d</string>
+    <string name="connection_graph">Connection</string>
+    <string name="graph_idle">Live graph appears once connected</string>
+</resources>

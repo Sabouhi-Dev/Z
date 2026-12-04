@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Z brand mark — three angular strokes forming a single Z with sharp terminals.
+  Replace this file with the final supplied artwork: every screen and the
+  launcher reference it, so one swap re-brands the whole app.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M10,52 L32,27 L102,27 L102,52 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M78,52 L102,52 L34,84 L10,84 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M10,84 L80,84 L102,108 L10,108 Z" />
+</vector>
