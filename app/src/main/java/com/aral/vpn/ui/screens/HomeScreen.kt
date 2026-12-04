@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -36,10 +35,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -69,12 +67,17 @@ import kotlin.math.sin
 
 /**
  * ============================================================================
- *  HOME — brand, globe, live traffic
+ *  HOME — brand, globe, live traffic, exit node
  * ============================================================================
- *  Only the Z mark sits at the top. Under it the 3D globe fills the screen: the
- *  live download/upload figures are composed *behind* the sphere, so the ball
- *  really occludes them, and they parallax with the camera so the layering
- *  reads as geometry rather than as a trick.
+ *  The screen is a single column of four bands that never share pixels:
+ *
+ *    1. brand row          fixed height
+ *    2. globe stage        takes the remaining space, draggable
+ *    3. traffic row        fixed height, sits *over* the sphere's lower limb
+ *    4. exit block         fixed height, below everything
+ *
+ *  The traffic row is drawn after the sphere and carries a short scrim, so the
+ *  globe visibly dissolves behind it instead of colliding with the figures.
  *
  *  The camera flies to a country only after [com.aral.vpn.core.ExitLocation] has
  *  confirmed the real exit node, so a failed or half-open tunnel can never make
@@ -141,13 +144,13 @@ fun HomeScreen(viewModel: ZViewModel, modifier: Modifier = Modifier) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 22.dp, end = 22.dp, top = 6.dp),
+                .padding(start = 22.dp, end = 22.dp, top = 8.dp, bottom = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Image(
                 painter = painterResource(R.drawable.z_logo),
                 contentDescription = stringResource(R.string.app_logo),
-                modifier = Modifier.size(30.dp)
+                modifier = Modifier.size(28.dp)
             )
             Spacer(Modifier.width(12.dp))
             Text(
@@ -163,35 +166,6 @@ fun HomeScreen(viewModel: ZViewModel, modifier: Modifier = Modifier) {
                 .weight(1f)
         ) {
             val side = minOf(maxWidth, maxHeight)
-            val radius = side * 0.47f
-
-            // Composed BEHIND the globe.
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                SpeedReadout(
-                    label = stringResource(R.string.download).uppercase(),
-                    value = if (connected) formatBytes(down) else "—",
-                    primary = true,
-                    active = live,
-                    alignEnd = false,
-                    modifier = Modifier
-                        .offset(x = -radius * 0.64f, y = -radius * 0.54f)
-                        .graphicsLayer {
-                            translationX = sin(yaw.value) * radius.toPx() * 0.10f
-                        }
-                )
-                SpeedReadout(
-                    label = stringResource(R.string.upload).uppercase(),
-                    value = if (connected) formatBytes(up) else "—",
-                    primary = false,
-                    active = live,
-                    alignEnd = true,
-                    modifier = Modifier
-                        .offset(x = radius * 0.64f, y = radius * 0.52f)
-                        .graphicsLayer {
-                            translationX = sin(yaw.value) * radius.toPx() * 0.10f
-                        }
-                )
-            }
 
             ZGlobe(
                 world = world,
@@ -204,7 +178,9 @@ fun HomeScreen(viewModel: ZViewModel, modifier: Modifier = Modifier) {
                 activating = connState == ConnState.CONNECTING,
                 contentDescription = stringResource(R.string.globe_description),
                 modifier = Modifier
-                    .fillMaxSize()
+                    .size(side)
+                    .align(Alignment.Center)
+                    .padding(2.dp)
                     .pointerInput(Unit) {
                         detectDragGestures { change, drag ->
                             change.consume()
@@ -216,80 +192,121 @@ fun HomeScreen(viewModel: ZViewModel, modifier: Modifier = Modifier) {
                     }
             )
 
-            // ---------------------------------------------- status under globe
+            // Traffic band: drawn after the sphere, with a scrim that lets the
+            // globe fade out behind the figures instead of clipping them.
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
-                    .padding(horizontal = 26.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                val info = exitInfo
-                when {
-                    connectError -> Text(
-                        text = stringResource(R.string.status_connection_failed).uppercase(),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.error,
-                        textAlign = TextAlign.Center
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .height(18.dp)
+                        .background(
+                            Brush.verticalGradient(
+                                listOf(Color.Transparent, MaterialTheme.colorScheme.background)
+                            )
+                        )
+                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(MaterialTheme.colorScheme.background)
+                        .padding(horizontal = 26.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    TrafficStat(
+                        label = stringResource(R.string.download).uppercase(),
+                        value = if (connected) formatBytes(down) else "—",
+                        active = live,
+                        modifier = Modifier.weight(1f)
                     )
-
-                    connected && info != null -> ExitBlock(
-                        place = info.place,
-                        isp = info.isp,
-                        asn = info.asn,
-                        ip = info.ip,
-                        verified = info.confirmed,
-                        labelMismatch = info.matchesNodeLabel == false,
-                        onRefresh = { viewModel.refreshExitLocation() }
+                    Box(
+                        Modifier
+                            .width(1.dp)
+                            .height(26.dp)
+                            .background(MaterialTheme.colorScheme.outline)
                     )
-
-                    connected && exitLoading -> Text(
-                        text = stringResource(R.string.exit_detecting).uppercase(),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-
-                    // The tunnel is up but the GeoIP services could not answer.
-                    // Say so instead of implying an unknown location is a fact.
-                    connected -> Text(
-                        text = stringResource(R.string.exit_unavailable).uppercase(),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.clickable { viewModel.refreshExitLocation() }
-                    )
-
-                    else -> SelectedServerBlock(
-                        name = selectedProfile?.name ?: stringResource(R.string.error_no_configs),
-                        ping = pings[selectedProfile?.id],
-                        fastestRunning = fastestRunning,
-                        onFastest = {
-                            if (fastestRunning) viewModel.cancelPing() else viewModel.autoSelectFastest()
-                        }
+                    TrafficStat(
+                        label = stringResource(R.string.upload).uppercase(),
+                        value = if (connected) formatBytes(up) else "—",
+                        active = live,
+                        alignEnd = true,
+                        modifier = Modifier.weight(1f)
                     )
                 }
+            }
+        }
+
+        // -------------------------------------------------------- exit block
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(74.dp)
+                .padding(horizontal = 26.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            val info = exitInfo
+            when {
+                connectError -> Text(
+                    text = stringResource(R.string.status_connection_failed).uppercase(),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.error,
+                    textAlign = TextAlign.Center
+                )
+
+                connected && info != null -> ExitBlock(
+                    place = info.place,
+                    isp = info.isp,
+                    asn = info.asn,
+                    ip = info.ip,
+                    verified = info.confirmed,
+                    labelMismatch = info.matchesNodeLabel == false,
+                    onRefresh = { viewModel.refreshExitLocation() }
+                )
+
+                connected && exitLoading -> Text(
+                    text = stringResource(R.string.exit_detecting).uppercase(),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                // The tunnel is up but the GeoIP services could not answer.
+                // Say so instead of implying an unknown location is a fact.
+                connected -> Text(
+                    text = stringResource(R.string.exit_unavailable).uppercase(),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.clickable { viewModel.refreshExitLocation() }
+                )
+
+                else -> SelectedServerBlock(
+                    name = selectedProfile?.name ?: stringResource(R.string.error_no_configs),
+                    ping = pings[selectedProfile?.id],
+                    fastestRunning = fastestRunning,
+                    onFastest = {
+                        if (fastestRunning) viewModel.cancelPing() else viewModel.autoSelectFastest()
+                    }
+                )
             }
         }
     }
 }
 
-/**
- * One half of the traffic display. Sits behind the sphere on purpose: the globe
- * occludes its inner part, which is what makes the layer read as "under".
- */
+/** One half of the traffic band. */
 @Composable
-private fun SpeedReadout(
+private fun TrafficStat(
     label: String,
     value: String,
-    primary: Boolean,
     active: Boolean,
-    alignEnd: Boolean,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    alignEnd: Boolean = false
 ) {
     val scheme = MaterialTheme.colorScheme
     Column(
-        modifier = modifier
-            .width(154.dp)
-            .alpha(if (active) 1f else 0.30f),
+        modifier = modifier,
         horizontalAlignment = if (alignEnd) Alignment.End else Alignment.Start
     ) {
         Text(
@@ -297,20 +314,16 @@ private fun SpeedReadout(
             style = MaterialTheme.typography.labelSmall,
             color = scheme.onSurfaceVariant
         )
-        Spacer(Modifier.height(1.dp))
+        Spacer(Modifier.height(2.dp))
         Text(
-            text = value.substringBefore(' ').ifBlank { "—" },
-            style = MaterialTheme.typography.displayMedium.copy(
+            text = value,
+            style = MaterialTheme.typography.headlineSmall.copy(
                 textDirection = TextDirection.Ltr,
-                letterSpacing = (-1.8).sp
+                letterSpacing = (-0.6).sp
             ),
-            color = if (primary) scheme.onSurface else scheme.onSurface.copy(alpha = 0.58f),
-            maxLines = 1
-        )
-        Text(
-            text = value.substringAfter(' ', ""),
-            style = MaterialTheme.typography.labelSmall,
-            color = scheme.onSurfaceVariant
+            color = if (active) scheme.onSurface else scheme.onSurface.copy(alpha = 0.55f),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
         )
     }
 }

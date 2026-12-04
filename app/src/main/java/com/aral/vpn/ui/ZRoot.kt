@@ -192,7 +192,7 @@ fun ZRoot(viewModel: ZViewModel = viewModel()) {
                     onConnectClick = { onConnectClick() },
                     modifier = Modifier
                         .windowInsetsPadding(WindowInsets.navigationBars)
-                        .padding(bottom = 2.dp)
+                        .padding(bottom = 4.dp)
                 )
             }
 
@@ -200,7 +200,7 @@ fun ZRoot(viewModel: ZViewModel = viewModel()) {
                 hostState = snackbarHostState,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
-                    .padding(bottom = 196.dp, start = 16.dp, end = 16.dp)
+                    .padding(bottom = 212.dp, start = 16.dp, end = 16.dp)
             ) { data ->
                 Snackbar(
                     containerColor = MaterialTheme.colorScheme.surfaceVariant,
